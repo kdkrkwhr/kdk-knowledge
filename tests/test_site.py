@@ -40,6 +40,15 @@ class SiteTest(unittest.TestCase):
         self.assertIn("kg-modal", graph)
         self.assertIn('href="../"', graph)
 
+    def test_private_repository_links_are_removed_from_public_output(self):
+        pages = [SITE / "index.html", SITE / "knowledge.json", SITE / "search-index.json",
+                 *SITE.glob("wiki/*.html"), *SITE.glob("wiki/markdown/*.md")]
+        for path in pages:
+            with self.subTest(path=path.name):
+                self.assertNotIn("github.com/kdkrkwhr/hermes-env", path.read_text(encoding="utf-8"))
+        page = (SITE / "wiki/hermes-env.html").read_text(encoding="utf-8")
+        self.assertIn("비공개 전환", page)
+
     def test_extraction_is_labelled_separately_from_curated_relations(self):
         index = (SITE / "index.html").read_text(encoding="utf-8")
         page = (SITE / "wiki/hermes-agent-area.html").read_text(encoding="utf-8")

@@ -57,16 +57,20 @@ def validate(root: Path) -> list:
         revision = source.get("revision", "")
         if not SHA.fullmatch(revision):
             errors.append(f"Source {sid} needs a full revision SHA")
-        if source.get("visibility") != "public":
-            errors.append(f"Source {sid} must be public")
+        visibility = source.get("visibility")
+        if visibility not in {"public", "private"}:
+            errors.append(f"Source {sid} must be marked public or private")
         if source.get("kind") not in {"readme", "code", "criteria"}:
             errors.append(f"Source {sid} needs a supported kind")
-        expected = "https://github.com/{}/blob/{}/{}".format(
-            source.get("repository"), revision, source.get("path"))
-        if source.get("url") != expected:
-            errors.append(f"Source {sid} URL must pin repository/path/revision")
+        if visibility == "public":
+            expected = "https://github.com/{}/blob/{}/{}".format(
+                source.get("repository"), revision, source.get("path"))
+            if source.get("url") != expected:
+                errors.append(f"Source {sid} URL must pin repository/path/revision")
+        elif source.get("url"):
+            errors.append(f"Private source {sid} must not publish a URL")
     page = (site / "index.html").read_text(encoding="utf-8")
-    registered_urls = {source.get("url") for source in sources.values()}
+    registered_urls = {source.get("url") for source in sources.values() if source.get("url")}
     for path in [site / "index.html", *(site / "wiki").glob("*.html")]:
         for url in re.findall(r'href="([^"]+)"', path.read_text(encoding="utf-8")):
             if url.startswith("https://github.com/kdkrkwhr/") and "/blob/" in url and url not in registered_urls:

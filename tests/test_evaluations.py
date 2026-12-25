@@ -42,7 +42,11 @@ class PublicEvaluationTest(unittest.TestCase):
                 self.assertIn("**좋은 점:**", section)
                 self.assertIn("**개선 우선순위:**", section)
                 self.assertRegex(section, r"P[123]")
-                self.assertIn("https://github.com/kdkrkwhr/", section)
+                if slug == "hermes-env":
+                    self.assertNotIn("https://github.com/kdkrkwhr/hermes-env", section)
+                    self.assertIn("비공개로 전환", body)
+                else:
+                    self.assertIn("https://github.com/kdkrkwhr/", section)
                 self.assertNotRegex(section, r"테스트|커버리지|test coverage")
 
     def test_reviews_are_published_and_searchable(self):

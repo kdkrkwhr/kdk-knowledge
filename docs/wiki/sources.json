@@ -426,8 +426,8 @@
     "repository": "kdkrkwhr/hermes-env",
     "path": "README.md",
     "revision": "ecf8b93ec6e7003bfd640f67b3cb90e25ad61b39",
-    "url": "https://github.com/kdkrkwhr/hermes-env/blob/ecf8b93ec6e7003bfd640f67b3cb90e25ad61b39/README.md",
-    "visibility": "public"
+    "visibility": "private",
+    "note": "비공개 전환"
   },
   {
     "id": "env-bootstrap",
@@ -436,8 +436,8 @@
     "repository": "kdkrkwhr/hermes-env",
     "path": "bootstrap.sh",
     "revision": "ecf8b93ec6e7003bfd640f67b3cb90e25ad61b39",
-    "url": "https://github.com/kdkrkwhr/hermes-env/blob/ecf8b93ec6e7003bfd640f67b3cb90e25ad61b39/bootstrap.sh",
-    "visibility": "public"
+    "visibility": "private",
+    "note": "비공개 전환"
   },
   {
     "id": "env-agent-guide",
@@ -446,8 +446,8 @@
     "repository": "kdkrkwhr/hermes-env",
     "path": "AGENT_BOOTSTRAP.md",
     "revision": "ecf8b93ec6e7003bfd640f67b3cb90e25ad61b39",
-    "url": "https://github.com/kdkrkwhr/hermes-env/blob/ecf8b93ec6e7003bfd640f67b3cb90e25ad61b39/AGENT_BOOTSTRAP.md",
-    "visibility": "public"
+    "visibility": "private",
+    "note": "비공개 전환"
   },
   {
     "id": "env-config",
@@ -456,8 +456,8 @@
     "repository": "kdkrkwhr/hermes-env",
     "path": "hermes/config.yaml.template",
     "revision": "ecf8b93ec6e7003bfd640f67b3cb90e25ad61b39",
-    "url": "https://github.com/kdkrkwhr/hermes-env/blob/ecf8b93ec6e7003bfd640f67b3cb90e25ad61b39/hermes/config.yaml.template",
-    "visibility": "public"
+    "visibility": "private",
+    "note": "비공개 전환"
   },
   {
     "id": "env-conventions",
@@ -466,8 +466,8 @@
     "repository": "kdkrkwhr/hermes-env",
     "path": "docs/conventions.md",
     "revision": "ecf8b93ec6e7003bfd640f67b3cb90e25ad61b39",
-    "url": "https://github.com/kdkrkwhr/hermes-env/blob/ecf8b93ec6e7003bfd640f67b3cb90e25ad61b39/docs/conventions.md",
-    "visibility": "public"
+    "visibility": "private",
+    "note": "비공개 전환"
   },
   {
     "id": "area-readme",

@@ -29,7 +29,7 @@
 <h2 id="section-2">한 프로젝트를 추가할 때</h2>
 <ol>
 <li><a href="repositories.html">저장소 목록</a>에서 대상을 고른다. fork·템플릿·보관 자료인지 README와 코드를 확인한다. 저장소 소유만으로 단독 저작이나 개인 역할을 주장하지 않는다.</li>
-<li>공개할 수 있는 파일 URL을 전체 커밋 SHA로 고정하고 <code>docs/wiki/sources.json</code>에 등록한다. 공개 범위가 불확실한 경력·성과·개인정보는 등록하지 않는다.</li>
+<li>공개할 수 있는 파일 URL을 전체 커밋 SHA로 고정하고 <code>docs/wiki/sources.json</code>에 등록한다. 공개 범위가 불확실한 경력·성과·개인정보는 등록하지 않는다. 공개하던 저장소가 나중에 비공개로 전환되면 해당 출처의 <code>visibility</code>를 <code>private</code>로 바꾸고 <code>url</code>을 지워 링크 없이 <code>비공개 전환</code>으로 표시한다.</li>
 <li>프로젝트 Markdown에 개요, 해결 대상, 실제 구조, 주요 실행·데이터 흐름, 사용 기술, 확인 범위와 미확인 사항을 쓴다. 사실마다 가까운 원본 링크를 둔다. 선택 이유·배움은 공개된 결정 기록이 있을 때만 사실과 나눠 쓴다.</li>
 <li>문서 머리의 <code>sources</code>와 <code>relations</code>에 근거 ID를 연결하고 내부 문서 링크를 건다. 관계는 사람이 읽고 등록한 것으로 표시한다.</li>
 <li><code>python3 scripts/build_wiki.py</code>로 산출물을 갱신하고 <code>python3 scripts/build_wiki.py --check</code>, <code>python3 scripts/validate.py</code>, <code>python3 -m unittest discover -s tests -v</code>를 실행한다. HTML을 PC·모바일에서 읽고 원본 링크와 검색을 확인한다.</li>

@@ -3,7 +3,7 @@
 ---
 # 공개 저장소 목록과 문서 작성 상태
 
-2026-10-27에 [공개 저장소 목록](https://github.com/kdkrkwhr?tab=repositories)에서 `kdkrkwhr` 계정의 공개 저장소 28개를 확인했다. 25개 non-fork와 3개 fork 모두 고정 커밋에서 실제 소스·설정 중 핵심 파일을 읽고, README가 있는 경우 안내와 대조해 문서를 작성했다. **정적 분석은 실행 검증이나 개인 기여 검증이 아니다.** 특히 큰 기술 모음과 upstream fork는 문서에 적힌 파일 범위만 조사했다. non-fork도 단독 저작을 뜻하지 않는다.
+2026-10-27에 [공개 저장소 목록](https://github.com/kdkrkwhr?tab=repositories)에서 `kdkrkwhr` 계정의 공개 저장소 28개를 확인했다. 25개 non-fork와 3개 fork 모두 고정 커밋에서 실제 소스·설정 중 핵심 파일을 읽고, README가 있는 경우 안내와 대조해 문서를 작성했다. **정적 분석은 실행 검증이나 개인 기여 검증이 아니다.** 특히 큰 기술 모음과 upstream fork는 문서에 적힌 파일 범위만 조사했다. non-fork도 단독 저작을 뜻하지 않는다. 이 목록은 2026-10-27 확인 당시 기준이며, `hermes-env`는 2026-12-26 비공개로 전환되어 공개 원본 링크를 걷어냈다.
 
 ## 기술 평가를 읽는 법
 
@@ -17,7 +17,7 @@
 - `auction-spot-api` → [옥션스팟 API](auction-spot.md): README와 Java 경매 대기열·입찰·종료·지역 조회·알림·이미지 저장 경로를 고정 커밋에서 대조했다.
 - `agent-hub` → [AGENT HUB](agent-hub.md): README와 Python CLI·서버·작업 엔진·사본·게시 경계, 웹 출력 코드를 고정 커밋에서 정적으로 대조했다.
 - `auction-spot-front` → [옥션스팟 프런트](auction-spot-front.md): Dart 진입점·라우터·네트워크·저장소 코드를 대조했다.
-- `hermes-env` → [Hermes 환경](hermes-env.md): 설치 안내와 부트스트랩·설정 파일을 대조했다.
+- `hermes-env` → [Hermes 환경](hermes-env.md): 설치 안내와 부트스트랩·설정 파일을 대조했다. 2026-12-26 비공개 전환으로 원본 링크는 없다.
 - `hermes-agent-area` → [Hermes Agent Area](hermes-agent-area.md): 웹·mock 데이터·서버·테스트 코드를 대조했다.
 - `hermes-team-hub` → [Hermes Team Hub](hermes-team-hub.md): 정적 화면과 로컬 서버 코드를 대조했다.
 - `agent-drift-guard` → [Agent Drift Guard](agent-drift-guard.md): 중단 상태와 hook·세션 코드를 대조했다.

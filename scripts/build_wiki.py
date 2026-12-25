@@ -262,6 +262,19 @@ def index_grid(groups, documents, titles, layer):
     return "\n".join(cards)
 
 
+def evidence_item(n, source):
+    title = html.escape(source["title"])
+    location = f'{html.escape(source["repository"])} · {html.escape(source["path"])}'
+    revision = html.escape(source["revision"][:7])
+    if source.get("visibility") == "public":
+        return (f'<li id="s{n}"><span class="n">{n}</span><span>'
+                f'<a href="{html.escape(source["url"], quote=True)}" target="_blank" rel="noopener">{title}</a>'
+                f'<span class="p">{location}</span></span><span class="pill ok">커밋 {revision}</span></li>')
+    note = html.escape(source.get("note", "비공개 전환"))
+    return (f'<li id="s{n}"><span class="n">{n}</span><span>{title}'
+            f'<span class="p">{location}</span></span><span class="pill old">{note} · 커밋 {revision}</span></li>')
+
+
 def info_card(meta, group, layer, titles, evidence_count):
     concepts = doc_concepts(layer, meta["id"])
     related = related_docs(layer, meta["id"])
@@ -281,7 +294,7 @@ def build(root: Path) -> dict[str, str]:
     source_by_id = {source["id"]: source for source in sources}
     if len(source_by_id) != len(sources):
         raise ValueError("duplicate source id")
-    source_urls = {source["url"] for source in sources}
+    source_urls = {source["url"] for source in sources if source.get("url")}
     documents = [read_document(path) for path in sorted(docs.glob("*.md"))]
     names = {f"{meta['id']}.md" for meta, _, _ in documents}
     if len(names) != len(documents) or {path.name for path in docs.glob("*.md")} != names:
@@ -321,10 +334,7 @@ def build(root: Path) -> dict[str, str]:
                    '<a href="#sources">근거 문서</a></div>'
         rendered = rendered.replace("</h1>", "</h1>" + lead + toc_html, 1)
         evidence_html = "\n".join(
-            f'<li id="s{n}"><span class="n">{n}</span><span><a href="{html.escape(source_by_id[sid]["url"], quote=True)}" target="_blank" rel="noopener">'
-            f'{html.escape(source_by_id[sid]["title"])}</a><span class="p">{html.escape(source_by_id[sid]["repository"])} · '
-            f'{html.escape(source_by_id[sid]["path"])}</span></span><span class="pill ok">커밋 {source_by_id[sid]["revision"][:7]}</span></li>'
-            for n, sid in enumerate(meta["sources"], 1)
+            evidence_item(n, source_by_id[sid]) for n, sid in enumerate(meta["sources"], 1)
         ) or '<li><span class="n">-</span><span>이 안내 문서에는 별도 원본 코드 근거가 없습니다.</span><span></span></li>'
         if meta.get("provenance") == "self-reported":
             evidence_html = '<li><span class="n">-</span><span>본인 제공·공개 확인 경력 설명 (2026-11-09). 공개 코드의 독립 검증과 구분하며 비공개 원본은 제공하지 않습니다.</span><span></span></li>'

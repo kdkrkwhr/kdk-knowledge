@@ -25,7 +25,7 @@
 <details><summary>정적 공개 페이지</summary><a href="kdkrkwhr.github.com.html" data-q="개인 기술 블로그 저장소 GitHub Pages Markdown Jekyll Kramdown _data/projects.yml 프로젝트 목록 데이터 scripts/publish_blog.py 게시 확인 스크립트 공개 범위: 연락처·개별 경력 서술 비복제">개인 기술 블로그 저장소</a><a href="resume.html" data-q="공개 이력서 페이지의 구현 GitHub Pages HTML·CSS 정적 페이지 게시와 개인정보 경계 상대 경로 스타일 로드 (project·user Pages 모두 고려)">공개 이력서 페이지의 구현</a></details>
 <details><summary>로컬 이미지 저장</summary><a href="image-storage.html" data-q="로컬 이미지 저장: 요청에서 파일 URL까지 Java API 서버 로컬 디스크 이미지 저장 LocalFileWebConfig LocalImageStorageService LocalUploadController S3 multipart 파일 업로드 로컬 디스크 저장 vs S3 설계">로컬 이미지 저장: 요청에서 파일 URL까지</a></details></div></aside>
     <main id="article" class="art"><div class="crumb"><span class="tag">비전 실험과 저장소 색인</span><span>안내</span></div><h1 id="section-1">공개 저장소 목록과 문서 작성 상태</h1><div class="lead"><p>공개 저장소 28개의 범위와 위키 문서 작성 상태</p></div><div class="toc"><a href="#section-2">기술 평가를 읽는 법</a><a href="#section-3">문서 작성 완료 · non-fork 25</a><a href="#section-4">Fork 문서 · 3</a><a href="#related">관련 개념</a><a href="#sources">근거 문서</a></div>
-<p>2026-10-27에 <a href="https://github.com/kdkrkwhr?tab=repositories">공개 저장소 목록</a>에서 <code>kdkrkwhr</code> 계정의 공개 저장소 28개를 확인했다. 25개 non-fork와 3개 fork 모두 고정 커밋에서 실제 소스·설정 중 핵심 파일을 읽고, README가 있는 경우 안내와 대조해 문서를 작성했다. <strong>정적 분석은 실행 검증이나 개인 기여 검증이 아니다.</strong> 특히 큰 기술 모음과 upstream fork는 문서에 적힌 파일 범위만 조사했다. non-fork도 단독 저작을 뜻하지 않는다.</p>
+<p>2026-10-27에 <a href="https://github.com/kdkrkwhr?tab=repositories">공개 저장소 목록</a>에서 <code>kdkrkwhr</code> 계정의 공개 저장소 28개를 확인했다. 25개 non-fork와 3개 fork 모두 고정 커밋에서 실제 소스·설정 중 핵심 파일을 읽고, README가 있는 경우 안내와 대조해 문서를 작성했다. <strong>정적 분석은 실행 검증이나 개인 기여 검증이 아니다.</strong> 특히 큰 기술 모음과 upstream fork는 문서에 적힌 파일 범위만 조사했다. non-fork도 단독 저작을 뜻하지 않는다. 이 목록은 2026-10-27 확인 당시 기준이며, <code>hermes-env</code>는 2026-12-26 비공개로 전환되어 공개 원본 링크를 걷어냈다.</p>
 <h2 id="section-2">기술 평가를 읽는 법</h2>
 <p>각 저장소 문서의 앞부분에는 2026-10-28에 작성한 <strong>냉정한 기술 평가</strong>가 있다. 평가 기준은 구조·설계, 구현 품질, 운영 준비, 유지보수다. <code>양호</code>는 확인한 범위에서 유효한 설계나 구현, <code>보완 필요</code>는 구체적인 개선 여지, <code>위험</code>은 코드상 영향이 큰 조건부 위험, <code>미확인</code>은 판단 근거가 부족하거나 프로젝트 목적에 맞지 않는 항목을 뜻한다. 숫자 총점이나 프로젝트 간 순위는 매기지 않았다.</p>
 <p><code>P1</code>은 공개 실행이나 주요 흐름에 앞서 우선 다룰 문제, <code>P2</code>는 다음 변경 때 바로잡을 문제, <code>P3</code>은 기록·정리 차원의 제안이다. 제안은 현재 장애나 실제 운영 상태를 증명하지 않는다. 링크의 파일·행 범위와 각 글에 적힌 근거 커밋을 함께 읽어야 한다. fork의 upstream 구현은 계정 소유자의 독자 기여로 평가하지 않았다.</p>
@@ -35,7 +35,7 @@
 <li><code>auction-spot-api</code> → <a href="auction-spot.html">옥션스팟 API</a>: README와 Java 경매 대기열·입찰·종료·지역 조회·알림·이미지 저장 경로를 고정 커밋에서 대조했다.</li>
 <li><code>agent-hub</code> → <a href="agent-hub.html">AGENT HUB</a>: README와 Python CLI·서버·작업 엔진·사본·게시 경계, 웹 출력 코드를 고정 커밋에서 정적으로 대조했다.</li>
 <li><code>auction-spot-front</code> → <a href="auction-spot-front.html">옥션스팟 프런트</a>: Dart 진입점·라우터·네트워크·저장소 코드를 대조했다.</li>
-<li><code>hermes-env</code> → <a href="hermes-env.html">Hermes 환경</a>: 설치 안내와 부트스트랩·설정 파일을 대조했다.</li>
+<li><code>hermes-env</code> → <a href="hermes-env.html">Hermes 환경</a>: 설치 안내와 부트스트랩·설정 파일을 대조했다. 2026-12-26 비공개 전환으로 원본 링크는 없다.</li>
 <li><code>hermes-agent-area</code> → <a href="hermes-agent-area.html">Hermes Agent Area</a>: 웹·mock 데이터·서버·테스트 코드를 대조했다.</li>
 <li><code>hermes-team-hub</code> → <a href="hermes-team-hub.html">Hermes Team Hub</a>: 정적 화면과 로컬 서버 코드를 대조했다.</li>
 <li><code>agent-drift-guard</code> → <a href="agent-drift-guard.html">Agent Drift Guard</a>: 중단 상태와 hook·세션 코드를 대조했다.</li>

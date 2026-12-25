@@ -39,15 +39,25 @@ class KnowledgeValidationTest(unittest.TestCase):
         self.save(data)
         self.assertTrue(any("confidence label and score" in error for error in validate(self.root)))
 
-    def test_source_must_be_public_and_pinned(self):
+    def test_public_source_is_pinned_and_private_source_has_no_url(self):
         data = self.data()
-        source = data["sources"][0]
-        source["visibility"] = "private"
+        source = next(item for item in data["sources"] if item["visibility"] == "public")
         source["revision"] = "main"
         self.save(data)
         errors = validate(self.root)
-        self.assertTrue(any("public" in error for error in errors))
         self.assertTrue(any("revision" in error for error in errors))
+
+        data = self.data()
+        source = next(item for item in data["sources"] if item["visibility"] == "public")
+        source["visibility"] = "unlisted"
+        self.save(data)
+        self.assertTrue(any("public or private" in error for error in validate(self.root)))
+
+        data = self.data()
+        private = next(item for item in data["sources"] if item["visibility"] == "private")
+        private["url"] = "https://github.com/kdkrkwhr/hermes-env/blob/" + private["revision"] + "/README.md"
+        self.save(data)
+        self.assertTrue(any("must not publish a URL" in error for error in validate(self.root)))
 
     def test_public_artifact_has_an_allowlist(self):
         (self.root / "site" / "notes.txt").write_text("not for publication")
